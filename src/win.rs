@@ -142,7 +142,7 @@ mod imp {
             tab_binding_group
                 .bind("title", obj, "title")
                 .sync_create()
-                .transform_to(|_, value| {
+                .transform_to(|_, value: &glib::Value| {
                     value
                         .get::<String>()
                         .ok()

@@ -29,8 +29,8 @@ base64 = "0.22.1"
 content_disposition = "0.4.0"
 formdata = "0.13.0"
 futures-lite = "2.6.1"
-glib = { version = "0.21.5", features = ["v2_80"] }
-gio = { version = "0.21.5", features = ["v2_80"] }
+glib = { version = "0.22.11", features = ["v2_80"] }
+gio = { version = "0.22.11", features = ["v2_80"] }
 http = "1.3.1"
 indexmap = { version = "2.13.0", features = ["serde"] }
 serde = { version = "1.0.228", features = ["derive"] }
@@ -54,7 +54,7 @@ app_updater = []
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-adw = { version = "0.8.1", package = "libadwaita", features = ["v1_7"] }
+adw = { version = "0.9.2", package = "libadwaita", features = ["v1_7"] }
 base64.workspace = true
 cartero_http = { path = "crates/cartero-http" }
 cartero_interop = { path = "crates/cartero-interop" }
@@ -67,12 +67,12 @@ formdata.workspace = true
 futures-lite.workspace = true
 gettext-rs = { version = "0.7.7", features = ["gettext-system"] }
 glib.workspace = true
-gtk = { package = "gtk4", version = "0.10.3", features = ["v4_18"] }
+gtk = { package = "gtk4", version = "0.11.5", features = ["v4_18"] }
 indexmap.workspace = true
 serde.workspace = true
 serde_json = { version = "1.0.149", features = ["preserve_order"] }
 serde_urlencoded.workspace = true
-sourceview5 = { version = "0.10.0", features = ["v5_12"] }
+sourceview5 = { version = "0.11.3", features = ["v5_12"] }
 srtemplate.workspace = true
 tokio.workspace = true
 toml.workspace = true
@@ -88,7 +88,7 @@ windows-sys = { version = "0.61.2", features = [
     "Win32_System_SystemInformation",
 ] }
 winreg = "0.55"
-gdk4-win32 = '0.10.3'
+gdk4-win32 = '0.11.5'
 
 [build-dependencies]
 winresource = "0.1.30"

@@ -81,14 +81,14 @@ addr = "0.15.6"
 
 [target.'cfg(windows)'.dependencies]
 winapi = { version = "0.3.9", features = ["dwmapi", "winnt", "sysinfoapi"] }
-windows-sys = { version = "0.61.2", features = [
+windows-sys = { version = "0.101.0", features = [
     "Wdk",
     "Wdk_System",
     "Wdk_System_SystemServices",
     "Win32_System_SystemInformation",
 ] }
-winreg = "0.55"
+winreg = "0.56"
 gdk4-win32 = '0.11.5'
 
 [build-dependencies]
-winresource = "0.1.30"
+winresource = "0.1.34"

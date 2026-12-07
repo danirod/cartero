@@ -74,7 +74,10 @@ fn init_data_dir() {
 
 fn init_locale() {
     let localedir = app_rel_path("share/locale");
-    gettextrs::setlocale(LocaleCategory::LcAll, "");
+    // SAFETY: this is called on startup, before any other thread is spawned.
+    unsafe {
+        gettextrs::setlocale(LocaleCategory::LcAll, "");
+    }
     gettextrs::bindtextdomain(GETTEXT_PACKAGE, localedir).expect("Unable to bind the text domain");
     gettextrs::bind_textdomain_codeset(GETTEXT_PACKAGE, "UTF-8").unwrap();
     gettextrs::textdomain(GETTEXT_PACKAGE).expect("Unable to switch to the text domain");

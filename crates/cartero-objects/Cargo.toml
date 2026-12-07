@@ -28,8 +28,8 @@ dotenvy = "0.15.7"
 glib.workspace = true
 gio.workspace = true
 http.workspace = true
-itertools = "0.14.0"
+itertools = "0.15.0"
 srtemplate.workspace = true
 
 [dev-dependencies]
-ctor = "0.5.0"
+ctor = "1.0.14"

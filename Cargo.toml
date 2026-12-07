@@ -28,7 +28,7 @@ askama = "0.16.1"
 base64 = "0.23.1"
 content_disposition = "0.4.0"
 formdata = "0.13.0"
-futures-lite = "2.6.1"
+futures-lite = "2.7.0"
 glib = { version = "0.22.11", features = ["v2_80"] }
 gio = { version = "0.22.11", features = ["v2_80"] }
 http = "1.6.0"
@@ -37,7 +37,7 @@ serde = { version = "1.0.230", features = ["derive"] }
 srtemplate = "0.3.3"
 serde_urlencoded = "0.7.1"
 toml = "1.2.3"
-tokio = { version = "1.49.0", features = ["rt", "macros", "sync"] }
+tokio = { version = "1.54.2", features = ["rt", "macros", "sync"] }
 url = "2.5.9"
 
 [package]
@@ -62,10 +62,10 @@ cartero_isahc_client = { path = "crates/cartero-isahc-client" }
 cartero_code_exporters = { path = "crates/cartero-code-exporters" }
 cartero_objects = { path = "crates/cartero-objects" }
 cartero_file_format = { path = "crates/cartero-file-format" }
-formatx = "0.2.4"
+formatx = "0.4.2"
 formdata.workspace = true
 futures-lite.workspace = true
-gettext-rs = { version = "0.7.7", features = ["gettext-system"] }
+gettext-rs = { version = "0.9.0", features = ["gettext-system"] }
 glib.workspace = true
 gtk = { package = "gtk4", version = "0.11.5", features = ["v4_18"] }
 indexmap.workspace = true

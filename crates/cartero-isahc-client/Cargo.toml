@@ -24,6 +24,6 @@ license.workspace = true
 [dependencies]
 cartero_objects = { path = "../cartero-objects" }
 cartero_http = { path = "../cartero-http" }
-isahc = "1.7.2"
-curl = "0.4.48"
+isahc = { version = "2.0.2", default-features = false, features = ["native-tls", "http2", "log", "static-curl", "text-decoding", "tls-insecure"] }
+curl = "0.4.51"
 futures-lite.workspace = true

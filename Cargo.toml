@@ -32,11 +32,11 @@ futures-lite = "2.6.1"
 glib = { version = "0.22.11", features = ["v2_80"] }
 gio = { version = "0.22.11", features = ["v2_80"] }
 http = "1.6.0"
-indexmap = { version = "2.13.0", features = ["serde"] }
-serde = { version = "1.0.228", features = ["derive"] }
+indexmap = { version = "2.15.0", features = ["serde"] }
+serde = { version = "1.0.230", features = ["derive"] }
 srtemplate = "0.3.3"
 serde_urlencoded = "0.7.1"
-toml = "0.8.23"
+toml = "1.2.3"
 tokio = { version = "1.49.0", features = ["rt", "macros", "sync"] }
 url = "2.5.9"
 
@@ -70,7 +70,7 @@ glib.workspace = true
 gtk = { package = "gtk4", version = "0.11.5", features = ["v4_18"] }
 indexmap.workspace = true
 serde.workspace = true
-serde_json = { version = "1.0.149", features = ["preserve_order"] }
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
 serde_urlencoded.workspace = true
 sourceview5 = { version = "0.11.3", features = ["v5_12"] }
 srtemplate.workspace = true

@@ -53,7 +53,8 @@ pub use crate::request_method::*;
 pub use crate::response::*;
 
 #[cfg(test)]
-#[ctor::ctor]
+// SAFETY: this only registers a GLib type before the tests run.
+#[ctor::ctor(unsafe)]
 fn register_types() {
     use glib::types::StaticType;
 

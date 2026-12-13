@@ -24,10 +24,10 @@ license.workspace = true
 [dependencies]
 cartero_objects = { path = "../cartero-objects" }
 cartero_interop = { path = "../cartero-interop" }
-form_urlencoded = "1.2.1"
+form_urlencoded = "1.2.3"
 indexmap.workspace = true
 glib.workspace = true
 gio.workspace = true
 serde.workspace = true
 toml.workspace = true
-toml_edit = { version = "0.23.3", features = ["serde"] }
+toml_edit = { version = "0.25.21", features = ["serde"] }

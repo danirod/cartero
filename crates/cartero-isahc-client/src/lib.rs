@@ -24,8 +24,9 @@ use cartero_http::{BoundRequest, RequestEnvironment, RequestError};
 use cartero_objects::{Field, FieldTable, Request, RequestMethod, Response};
 use isahc::{
     AsyncBody, RequestExt, ResponseExt,
-    config::{Configurable, RedirectPolicy, SslOption},
+    config::{Configurable, RedirectPolicy},
     http::{HeaderName, HeaderValue, Uri},
+    tls::TlsConfig,
 };
 
 pub fn default_user_agent() -> String {
@@ -105,10 +106,13 @@ async fn build_request(
     env: &RequestEnvironment,
 ) -> Result<isahc::Request<Vec<u8>>, RequestError> {
     // Extract isahc settings from the environment
-    let ssl_mode = if env.config.validate_tls {
-        SslOption::NONE
+    let tls_config = if env.config.validate_tls {
+        TlsConfig::default()
     } else {
-        SslOption::DANGER_ACCEPT_INVALID_CERTS | SslOption::DANGER_ACCEPT_INVALID_HOSTS
+        TlsConfig::builder()
+            .danger_accept_invalid_certs(true)
+            .danger_accept_invalid_hosts(true)
+            .build()
     };
     let redirect_policy = if env.config.redirects > 0 {
         RedirectPolicy::Limit(env.config.redirects as u32)
@@ -123,7 +127,7 @@ async fn build_request(
     let builder = isahc::Request::builder()
         .uri(bound_request.url.clone())
         .method(isahc_request_method(&request.method()))
-        .ssl_options(ssl_mode)
+        .tls_config(tls_config)
         .redirect_policy(redirect_policy)
         .timeout(request_timeout);
     let mut builder = match &env.proxy {
